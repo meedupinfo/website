@@ -47,10 +47,15 @@ const regler = [...form.querySelectorAll("[data-slider]")].map((zahl) => {
   huelle.className = "spur-wrap";
   const spur = Object.assign(document.createElement("input"), { type: "range", min, max, step, className: "spur" });
   spur.setAttribute("aria-labelledby", label.id);
+  // Bahn mit Füllung und Markierungen liegt unter dem Regler, damit der Knopf immer darüber ist
   const ticks = document.createElement("div");
-  ticks.className = "ticks";
+  ticks.className = "bahn";
   ticks.setAttribute("aria-hidden", "true");
-  huelle.append(spur, ticks);
+  ticks.innerHTML = '<div class="fuellung"></div>';
+  huelle.append(ticks, spur);
+  // beim Ziehen folgt die Füllung direkt, bei Sprüngen (Chip, Zahlenfeld) gleitet sie
+  spur.addEventListener("pointerdown", () => huelle.classList.add("zieht"));
+  addEventListener("pointerup", () => huelle.classList.remove("zieht"));
   const naechste = Object.assign(document.createElement("p"), { className: "naechste" });
   const chips = document.createElement("div");
   chips.className = "chips";
@@ -64,7 +69,7 @@ const regler = [...form.querySelectorAll("[data-slider]")].map((zahl) => {
     zahl.value = chip.dataset.wert;
     zahl.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  return { zahl, spur, ticks, naechste, chips, min: +min, max: +max, sig: "" };
+  return { zahl, spur, ticks, huelle, naechste, chips, min: +min, max: +max, sig: "" };
 });
 
 // Wert mit Einheit lesbar machen, zum Beispiel 603 €, 20 Std., 25 Jahre
@@ -94,8 +99,8 @@ function grenzen(id, e, W, r) {
   if (id === "stdVorlesung" && (e.jobart === "werkstudent" || zweit)) return { marken: [stunden], zonen: ampel(std) };
   if (id === "stdFerien" && (e.jobart === "werkstudent" || zweit)) return { marken: [{ ...stunden, farbe: "gelb", name: "Mehr erlaubt, Vorlesungszeit höchstens" }], zonen: [] };
   if (id === "alter") return { marken: [
-    { wert: w("famVersAlter"), name: "Ende Familienversicherung mit", bis: "zum Ende der Familienversicherung", farbe: "neutral" },
-    { wert: w("kvdsBisAlter"), name: "Ende Studententarif mit", bis: "zum Ende des Studententarifs", farbe: "neutral" }], zonen: [] };
+    { wert: w("famVersAlter"), name: "Familienversicherung bis", bis: "zum Ende der Familienversicherung", farbe: "neutral" },
+    { wert: w("kvdsBisAlter"), name: "Studententarif bis", bis: "zum Ende des Studententarifs", farbe: "neutral" }], zonen: [] };
   if (id === "monate") return { marken: [{ wert: w("kurzfristigMonate"), name: "Kurzfristig höchstens", bis: "zur Grenze für kurzfristige Jobs", farbe: "rot" }], zonen: [[w("kurzfristigMonate"), "gruen"], [Infinity, "rot"]] };
   if (id === "stipBetrag" && e.bafoeg) return { marken: [{ wert: w("bafoegStipendiumFrei"), name: "BAföG-frei bis", bis: "zur Anrechnung aufs BAföG", farbe: "gelb" }], zonen: [] };
   return { marken: [], zonen: [] };
@@ -108,22 +113,26 @@ function regler_zeigen(e, W, r) {
     g.spur.value = v;
     const pos = (x) => Math.max(0, Math.min(1, (x - g.min) / (g.max - g.min)));
     const { marken, zonen } = grenzen(g.zahl.id, e, W, r);
-    let von = 0;
-    const teile = zonen.map(([bis, farbe]) => { const b = pos(bis) * 100; const t = `${FARBE[farbe]} ${von}% ${b}%`; von = b; return t; });
-    g.spur.style.setProperty("--spur", teile.length ? `linear-gradient(to right, ${teile.join(", ")})` : FARBE.neutral);
+    // Füllung bis zum Knopf, Farbe nach der Ampel-Zone des aktuellen Werts
+    const zone = zonen.find(([bis]) => v <= bis);
+    g.huelle.style.setProperty("--p", pos(v));
+    const fuell = zone && zone[1] !== "neutral" ? FARBE[zone[1]] : "var(--meedup-primary)";
+    // auch direkt am Regler setzen, sonst malt Chrome den Knopf nicht in der neuen Farbe neu
+    g.huelle.style.setProperty("--fuell", fuell);
+    g.spur.style.setProperty("--fuell", fuell);
     // Chips nur neu bauen, wenn sich die Grenzen ändern, damit der Fokus auf dem Chip bleibt
     const sig = JSON.stringify(marken);
     if (sig !== g.sig) {
       g.sig = sig;
-      g.ticks.innerHTML = marken.filter((m) => m.wert >= g.min && m.wert <= g.max)
-        .map((m) => `<span style="--p:${pos(m.wert)};background:${FARBE[m.farbe]}"></span>`).join("");
+      g.ticks.innerHTML = '<div class="fuellung"></div>' + marken.filter((m) => m.wert > g.min && m.wert < g.max)
+        .map((m) => `<i style="--t:${pos(m.wert)}"></i>`).join("");
       g.chips.innerHTML = marken.map((m) => `<button type="button" class="chip" data-wert="${m.wert}" style="--c:${FARBE[m.farbe]}">${m.name} ${fmt(m.wert, einheit)}</button>`).join("");
       g.chips.hidden = !marken.length;
     }
     // nächste Grenze in Worten, auch für Screenreader im Wert des Reglers
     const naechste = marken.slice().sort((x, y) => Math.abs(x.wert - v) - Math.abs(y.wert - v))[0];
     const d = naechste ? Math.round((naechste.wert - v) * 100) / 100 : 0;
-    const satz = !naechste ? "" : d === 0 ? `Genau auf der Grenze: ${naechste.name} ${fmt(naechste.wert, einheit)}` :
+    const satz = !naechste ? "" : d === 0 ? `Genau an der Grenze: ${naechste.name} ${fmt(naechste.wert, einheit)}` :
       d > 0 ? `Noch ${fmt(d, einheit)} bis ${naechste.bis}` : `${fmt(-d, einheit)} über ${naechste.bis.replace(/^zu[mr] /, (x) => (x === "zur " ? "der " : "dem "))}`;
     g.naechste.textContent = satz;
     g.naechste.hidden = !naechste;

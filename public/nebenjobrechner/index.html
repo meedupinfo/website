@@ -90,23 +90,33 @@
 .regler-kopf { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 12px; }
 .regler-kopf label { margin: 0; flex: 1 1 12rem; }
 .regler-wert { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--meedup-head); font-stretch: 125%; font-weight: 700; font-size: 1.35rem; color: var(--meedup-heading); }
-.rechner .regler-wert input[type="number"] { width: 6.5ch; padding: 6px 8px; text-align: right; font: inherit; }
+.rechner .regler-wert input[type="number"] { width: 6.5ch; padding: 6px 10px; text-align: right; font: inherit; border-radius: 12px; transition: border-color 0.2s ease, background-color 0.2s ease; }
 .regler-wert .einheit { font-size: 0.95rem; font-weight: 500; font-family: var(--meedup-font); font-stretch: 100%; }
-.spur { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 4px 0 0; background: transparent; cursor: pointer; }
-.spur::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: var(--spur, var(--meedup-tint)); }
-.spur::-moz-range-track { height: 10px; border-radius: 99px; background: var(--spur, var(--meedup-tint)); }
-.spur::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--meedup-yale); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(13, 29, 53, 0.35); }
-.spur::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--meedup-yale); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(13, 29, 53, 0.35); }
-.spur:focus-visible { outline: 3px solid var(--meedup-focus); outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { .spur::-webkit-slider-thumb { background: var(--meedup-cream); border-color: var(--meedup-sea); } .spur::-moz-range-thumb { background: var(--meedup-cream); border-color: var(--meedup-sea); } }
-.spur-wrap { position: relative; }
-.ticks { position: absolute; inset: 0; pointer-events: none; }
-.ticks span { position: absolute; top: 50%; width: 4px; height: 20px; margin: -10px 0 0 -2px; border-radius: 2px; box-shadow: 0 0 0 2px var(--meedup-card); left: calc(14px + (100% - 28px) * var(--p)); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-.chip { font: inherit; font-size: 0.85rem; font-weight: 500; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 0; cursor: pointer; color: var(--meedup-text); background: var(--meedup-bg); box-shadow: inset 0 0 0 1.5px var(--meedup-line); display: inline-flex; align-items: center; gap: 8px; }
-.chip:hover { box-shadow: inset 0 0 0 1.5px var(--meedup-primary); }
-.chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
-.naechste { margin: 0; font-size: 0.9rem; color: var(--meedup-muted); min-height: 1.4em; }
+/* Regler: Bahn und Markierungen liegen UNTER dem Schieberegler, der Knopf ist immer oben.
+   Die Füllung reicht bis zum Knopf und hat die Ampelfarbe des aktuellen Werts. */
+.spur-wrap { position: relative; --r: 13px; margin-top: 2px; }
+.bahn { position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; border-radius: 99px; background: var(--bahn, rgba(52, 73, 102, 0.16)); overflow: hidden; pointer-events: none; }
+.fuellung { height: 100%; width: calc(var(--r) + (100% - 2 * var(--r)) * var(--p, 0)); border-radius: 99px; background: var(--fuell, var(--meedup-primary)); transition: width 0.35s var(--ease), background-color 0.35s ease; }
+.spur-wrap.zieht .fuellung { transition: background-color 0.35s ease; }
+.bahn i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--meedup-card); left: calc(var(--r) + (100% - 2 * var(--r)) * var(--t)); }
+.spur { position: relative; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.spur::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.spur::-moz-range-track { height: 44px; background: transparent; }
+.spur::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 9px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px var(--fuell, var(--meedup-primary)), 0 4px 12px rgba(13, 29, 53, 0.28); transition: transform 0.2s var(--ease), box-shadow 0.35s ease; }
+.spur::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 3px var(--fuell, var(--meedup-primary)), 0 4px 12px rgba(13, 29, 53, 0.28); transition: transform 0.2s var(--ease), box-shadow 0.35s ease; }
+.spur:hover::-webkit-slider-thumb, .spur:active::-webkit-slider-thumb { transform: scale(1.12); }
+.spur:hover::-moz-range-thumb, .spur:active::-moz-range-thumb { transform: scale(1.12); }
+.spur:focus-visible { outline: none; }
+.spur:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--fuell, var(--meedup-primary)), 0 0 0 7px var(--meedup-focus); }
+.spur:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--fuell, var(--meedup-primary)), 0 0 0 7px var(--meedup-focus); }
+@media (prefers-color-scheme: dark) { .spur-wrap { --bahn: rgba(239, 244, 238, 0.16); } }
+@media (prefers-reduced-motion: reduce) { .fuellung, .spur::-webkit-slider-thumb, .spur::-moz-range-thumb { transition: none; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 0.85rem; font-weight: 500; min-height: 36px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 0; cursor: pointer; color: var(--meedup-text); background: var(--meedup-tint); display: inline-flex; align-items: center; gap: 8px; text-align: left; transition: background-color 0.2s ease, transform 0.2s var(--ease); }
+.chip:hover { background: var(--meedup-bg); transform: translateY(-1px); }
+.chip:active { transform: none; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.naechste { margin: 0; font-size: 0.9rem; color: var(--meedup-muted); min-height: 1.4em; transition: color 0.3s ease; }
 .szenario-wahl { padding: 14px 16px; border-radius: var(--r); background: var(--meedup-tint); }
 .frage .pill { margin-left: 8px; vertical-align: middle; font-family: var(--meedup-font); font-stretch: 100%; letter-spacing: 0; }
 .vergleich .aussage { font-family: var(--meedup-head); font-stretch: 125%; font-weight: 700; font-size: clamp(1.25rem, 4.5vw, 1.6rem); line-height: 1.2; color: var(--meedup-heading); margin: 0; }
