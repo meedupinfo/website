@@ -58,6 +58,7 @@ body {
   color: var(--meedup-text); background: var(--meedup-bg); -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
 }
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; } /* <picture> nur für Hell/Dunkel, das Layout hängt am <img> */
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--meedup-focus); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3, .big {
@@ -180,6 +181,7 @@ a.cell.feature:hover .shot { transform: translateY(-6px); }
 .pill { align-self: flex-start; font-size: 0.8rem; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--meedup-tint); color: var(--meedup-primary); }
 .pill.live { background: var(--meedup-fern); color: #fff; }
 .cell.tint .pill { background: var(--meedup-card); }
+.cell.tint .pill.live { background: var(--meedup-fern); color: #fff; }
 .cell.yale .pill, .cell.sea .pill { background: rgba(255, 255, 255, 0.16); color: #fff; }
 .cell.fern .pill { background: rgba(13, 29, 53, 0.28); color: #fff; }
 .checks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
