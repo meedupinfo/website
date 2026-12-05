@@ -188,6 +188,45 @@ a.cell.feature:hover .shot { transform: translateY(-6px); }
 .checks li { position: relative; padding-left: 28px; }
 .checks li::before { content: ""; position: absolute; left: 2px; top: 0.35em; width: 14px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); opacity: 0.85; }
 
+/* Tool-Zeilen (Für Studierende): Text links, Bild rechts, immer gleich herum */
+.toolrows { display: grid; gap: var(--gap); }
+.toolrow {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+  padding: 28px 24px 0; border-radius: var(--r-lg); background: var(--meedup-card); box-shadow: inset 0 0 0 1px var(--meedup-line);
+  color: inherit; text-decoration: none; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+a.toolrow:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--meedup-line), 0 18px 40px rgba(13, 29, 53, 0.12); }
+@media (min-width: 860px) { .toolrow { grid-template-columns: 1fr 1fr; padding: 0 0 0 48px; min-height: 320px; } }
+.toolrow.tint { background: var(--meedup-tint); box-shadow: none; }
+.toolrow.soon { padding: 28px 24px; min-height: 0; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .toolrow.soon { padding: 32px 48px; } }
+.tr-text { position: relative; }
+.tr-text h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.03em; }
+.tr-text p { margin: 12px 0 0; max-width: 40ch; color: var(--meedup-muted); }
+.tr-text .btn { margin-top: 22px; }
+.tr-text .pill { display: inline-block; margin-bottom: 12px; }
+.tr-visual { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 240px; }
+.tr-visual .star { color: var(--meedup-yale); }
+@media (prefers-color-scheme: dark) { .tr-visual .star { color: #fff; } }
+.tr-visual .shot { position: relative; width: min(300px, 78%); border-radius: var(--r) var(--r) 0 0; box-shadow: 0 24px 60px rgba(13, 29, 53, 0.25); }
+@media (min-width: 860px) { .tr-visual .shot { margin-top: 40px; } }
+.calc-mini {
+  position: relative; align-self: center; margin: 0 0 28px; width: min(300px, 80%); padding: 24px 26px; border-radius: var(--r);
+  background: var(--meedup-yale); color: #fff; display: grid; gap: 6px; box-shadow: 0 24px 60px rgba(13, 29, 53, 0.25);
+}
+.calc-mini strong { font-family: var(--meedup-head); font-stretch: 125%; font-weight: 700; font-size: 3rem; line-height: 1; letter-spacing: -0.03em; }
+.calc-mini .calc-ok { justify-self: start; margin-top: 6px; font-size: 0.85rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.calc-mini .calc-ok::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #8fd19e; margin-right: 8px; }
+@media (min-width: 860px) { .calc-mini { margin: 0 0 0; } .toolrow.tint .tr-visual { align-items: center; } }
+
+/* Ablauf als nummerierte Zeilen (Challenges für Studierende) */
+.process { list-style: none; margin: 0; padding: 0; counter-reset: p; border-top: 1px solid var(--meedup-line); }
+.process li { counter-increment: p; display: grid; grid-template-columns: 56px 1fr; gap: 4px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--meedup-line); }
+.process li::before { content: counter(p); grid-row: span 2; font-family: var(--meedup-head); font-stretch: 125%; font-weight: 700; font-size: 2rem; line-height: 1; color: var(--meedup-primary); }
+.process h3 { margin: 0; font-size: 1.25rem; }
+.process p { margin: 0; color: var(--meedup-muted); }
+@media (min-width: 760px) { .process li { grid-template-columns: 72px 220px 1fr; } .process li::before { grid-row: auto; } }
+
 /* Schritte (5 steps aus dem OnePager) */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: 1fr; counter-reset: s; }
 @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
