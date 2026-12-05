@@ -38,56 +38,60 @@ setTimeout(function () { if (!window.meedupMotion) document.documentElement.clas
       <svg class="star" data-speed="0.18" style="--s:380px;--o:.12;right:-90px;top:-110px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
       <svg class="star" data-speed="-0.1" style="--s:200px;--o:.08;right:18%;bottom:-90px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
       <div>
-        <span class="eyebrow">Für Studierende</span>
-        <h1>Kostenlose Tools für dein Studium und bald echte Aufgaben aus Unternehmen</h1>
-        <p class="lead">Alles kostenlos und ohne Tracking. Du entscheidest, was du nutzt.</p>
-        
+        <h1>Kostenlose Tools für dein Studium</h1>
+        <p class="lead">Ohne Tracking, ohne Werbung.</p>
       </div>
     </div>
   </div>
 </section>
 <section class="section" aria-labelledby="tools">
   <div class="wrap">
-    <div class="section-head"><h2 id="tools">Deine Tools</h2><p>Zwei Tools sind live, der Netzwerk-Tracker startet im Januar 2027.</p></div>
-    <div class="bento">
-      <a class="cell feature span-2 tall rv" href="https://zapply.bewerbungs-tracker.workers.dev" rel="noopener">
-        <span class="pill live">Jetzt nutzen</span>
-        <h3>zapply! by meedup</h3>
-        <p>Alle Bewerbungen an einem Ort und auf allen Geräten. Status per Klick, Statistiken und der ganze Verlauf als Diagramm. Kostenlos für bis zu zehn Bewerbungen.</p>
-        <span class="more">zapply öffnen <span aria-hidden="true">→</span></span>
-        <picture><source srcset="/assets/zapply-dunkel.jpg" media="(prefers-color-scheme: dark)"><img class="shot" src="/assets/zapply-hell.jpg" alt="zapply im meedup-Design mit einer Liste von Bewerbungen" width="600" height="648" loading="lazy"></picture>
+    <h2 id="tools" class="sr-only">Deine Tools</h2>
+    <div class="toolrows">
+      <a class="toolrow rv" href="https://zapply.bewerbungs-tracker.workers.dev" rel="noopener">
+        <div class="tr-text">
+          <h3>zapply! by meedup</h3>
+          <p>Alle Bewerbungen an einem Ort und auf allen Geräten. Kostenlos für bis zu zehn Bewerbungen.</p>
+          <span class="btn">zapply öffnen</span>
+        </div>
+        <div class="tr-visual">
+          <svg class="star" data-speed="0.08" style="--s:320px;--o:.12;left:50%;top:50%;margin:-160px 0 0 -160px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
+          <picture><source srcset="/assets/zapply-dunkel.jpg" media="(prefers-color-scheme: dark)"><img class="shot" src="/assets/zapply-hell.jpg" alt="zapply mit einer Liste von Bewerbungen" width="600" height="648" loading="lazy"></picture>
+        </div>
       </a>
-      <a class="cell tint rv" href="/nebenjobrechner/">
-        <svg class="star" data-speed="0.08" style="--s:150px;--o:.1;right:-40px;bottom:-50px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
-        <span class="pill live">Jetzt nutzen</span>
-        <h3>Nebenjobrechner</h3>
-        <p>Was bleibt vom Nebenjob netto übrig, und welche Grenzen für Minijob, BAföG und Familienversicherung werden knapp?</p>
-        <span class="more">Jetzt rechnen <span aria-hidden="true">→</span></span>
+      <a class="toolrow tint rv" href="/nebenjobrechner/">
+        <div class="tr-text">
+          <h3>Nebenjobrechner</h3>
+          <p>Was vom Nebenjob netto bleibt und welche Grenzen knapp werden.</p>
+          <span class="btn">Jetzt rechnen</span>
+        </div>
+        <div class="tr-visual">
+          <svg class="star" data-speed="0.08" style="--s:320px;--o:.1;left:50%;top:50%;margin:-160px 0 0 -160px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
+          <div class="calc-mini" aria-hidden="true">
+            <span>Das bleibt dir im Monat</span>
+            <strong>482 €</strong>
+            <span class="calc-ok">Unter der Minijob-Grenze</span>
+          </div>
+        </div>
       </a>
-      <div class="cell tint rv">
-        <svg class="star" data-speed="0.08" style="--s:150px;--o:.1;right:-40px;bottom:-50px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
-        <span class="pill">Ab Januar 2027</span>
-        <h3>Netzwerk-Tracker</h3>
-        <p>Wen hast du wo kennengelernt? Hier steht es, wenn du es brauchst.</p>
+      <div class="toolrow soon rv">
+        <div class="tr-text">
+          <span class="pill">Ab Januar 2027</span>
+          <h3>Netzwerk-Tracker</h3>
+          <p>Kontakte im Blick behalten.</p>
+        </div>
       </div>
-      <a class="cell yale span-2 rv" href="https://www.linkedin.com/company/meedup" rel="noopener">
-        <svg class="star" data-speed="0.12" style="--s:240px;--o:.14;right:-60px;top:-70px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
-        <span class="pill">In Arbeit</span>
-        <h3>Weitere Tools folgen</h3>
-        <p>Wir bauen weiter an Werkzeugen rund um Bewerbung, Nebenjob und Netzwerk. Neues kündigen wir zuerst auf LinkedIn an.</p>
-        <span class="more">meedup auf LinkedIn <span aria-hidden="true">→</span></span>
-      </a>
     </div>
   </div>
 </section>
 <section class="section" id="challenges" aria-labelledby="ch">
   <div class="wrap">
-    <div class="section-head"><h2 id="ch">Challenges im Hackathon-Format</h2><p>Ein Unternehmen stellt eine echte Aufgabe. Du arbeitest allein oder im Team an einer Lösung und stellst sie am Ende vor.</p></div>
-    <div class="bento three">
-      <div class="cell rv"><span class="pill">01</span><h3>Echte Aufgabe</h3><p>Kein Fallbeispiel aus dem Lehrbuch, sondern eine Frage, die ein Unternehmen gerade wirklich hat.</p></div>
-      <div class="cell tint rv"><span class="pill">02</span><h3>Allein oder im Team</h3><p>Du entscheidest, ob du allein antrittst oder mit Leuten aus deinem Studium.</p></div>
-      <div class="cell fern rv"><span class="pill">03</span><h3>Preisgeld für dich</h3><p>Das Preisgeld geht direkt an die besten Lösungen. Oft entsteht daraus ein erster Kontakt.</p></div>
-    </div>
+    <div class="section-head"><h2 id="ch">Challenges</h2><p>Bald auf meedup.</p></div>
+    <ol class="process">
+      <li class="rv"><h3>Aufgabe</h3><p>Ein Unternehmen stellt eine echte Frage.</p></li>
+      <li class="rv"><h3>Lösung</h3><p>Du arbeitest allein oder im Team daran.</p></li>
+      <li class="rv"><h3>Preisgeld</h3><p>Die besten Lösungen bekommen das Preisgeld.</p></li>
+    </ol>
   </div>
 </section>
 <section class="section">
@@ -95,7 +99,7 @@ setTimeout(function () { if (!window.meedupMotion) document.documentElement.clas
     <div class="band rv">
       <svg class="star" data-speed="0.2" style="--s:360px;--o:.1;left:-110px;top:-120px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
       <svg class="star" data-speed="-0.14" style="--s:260px;--o:.08;right:-70px;bottom:-110px" aria-hidden="true" focusable="false"><use href="/assets/star.svg#s"/></svg>
-      <h2>Neue Tools und die ersten Challenges kündigen wir zuerst auf LinkedIn an</h2>
+      <h2>Neues zuerst auf LinkedIn</h2>
       <div class="actions"><a class="btn" href="https://www.linkedin.com/company/meedup" rel="noopener">meedup auf LinkedIn</a></div>
     </div>
   </div>
