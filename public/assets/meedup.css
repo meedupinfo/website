@@ -134,6 +134,8 @@ p { margin: 0 0 1em; }
 .hero-panel .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
 .hero-panel .star { color: #ffffff; }
 .hero-visual { position: relative; display: grid; place-items: center; min-height: 260px; }
+/* Untereinander läge der Stern hinter dem Screenshot, der selbst ein Muster hat */
+@media (max-width: 899px) { .hero:not(.page-hero) .hero-panel > .star { display: none; } }
 .hero-visual .shot { position: relative; width: min(280px, 70%); border-radius: var(--r); box-shadow: 0 30px 60px rgba(5, 12, 24, 0.45); transform: rotate(4deg); }
 .page-hero .hero-panel { grid-template-columns: 1fr; }
 @media (min-width: 900px) { .page-hero .hero-panel { padding: 56px; } }
